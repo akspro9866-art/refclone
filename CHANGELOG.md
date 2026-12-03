@@ -46,6 +46,13 @@ All notable changes to this project are documented here. The format follows
   (<400 tokens, over-budget throws) — raw per-frame arrays can no longer reach any
   LLM prompt.
 
+### Security
+
+- **Patched `cross-spawn` (GHSA-ghv9-86vm-4v8m).** The installed range (7.0.0–7.0.6) had
+  a Windows command-injection flaw when spawning batch files — directly relevant on a
+  Windows-only project. `npm audit fix` bumped the transitive dependency; `npm audit` now
+  reports zero vulnerabilities.
+
 ### Changed
 
 - **`cavalry-mcp` is a pinned git dependency.** Both `file:../cavalry-mcp`
@@ -55,6 +62,16 @@ All notable changes to this project are documented here. The format follows
   `cavalry-mcp/core`. The lockfile is regenerated from scratch and contains no `file:`
   references, so a standalone clone installs without a sibling checkout. Local
   co-development can still link the sibling (documented in CONTRIBUTING).
+- **One test tree.** The spec-shaped `tests/` tree (`fixtures/MockStallionServer.ts` and
+  its two consumer suites) is merged into the grouped `test/` tree; `test/run-tests.mjs`
+  and `.github/scripts/test-count.mjs` no longer discover two directories. Nothing moved
+  semantically — `npm test` still runs the same 793 tests.
+- **Removed the redundant `lint` alias.** `npm run lint` only repeated `npm run verify`
+  and was called from nowhere in CI or the docs. `build` (per-OS syntax gate) and `verify`
+  (full release gate) are the two that remain; CONTRIBUTING.md now says which to run when.
+- **`scripts/doctor.mjs` (`npm run doctor`)**: one command that checks Node version,
+  whether `npm ci` has actually been run, `ffmpeg`/`ffprobe` on `PATH`, the `cavalry-mcp`
+  build artifact, and whether `config.json` still holds the shipped `REPLACE_ME` MCP path.
 
 ### Known issue (parked for the maintainer)
 

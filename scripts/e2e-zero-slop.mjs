@@ -16,7 +16,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
-import { startMockStallionServer, MockScene } from '../tests/fixtures/MockStallionServer.ts';
+import { startMockStallionServer, MockScene } from '../test/fixtures/MockStallionServer.ts';
 import { runZeroSlopPipeline } from '../src/pipeline/zero-slop-pipeline.mjs';
 import { computeSSIM } from '../src/vision/perceptual.mjs';
 

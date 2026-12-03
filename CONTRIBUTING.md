@@ -46,6 +46,13 @@ npm test                     # the whole suite, no Cavalry required
 npm run verify:docs          # the test counts quoted in the docs still match the runner
 ```
 
+`npm run build` is the cheap per-OS syntax gate (parses every module with `node --check`
+or the native TS stripper) that the CI matrix runs on Windows, Ubuntu and macOS. `npm run
+verify` is the heavier release gate — syntax-check plus config parity, skill-mirror and
+privacy-scan — that `release.yml` and a pre-release check need; it is not a stricter alias
+of `build`. Run `build` while iterating, `verify` before a release or when you want
+CI-equivalent confidence locally.
+
 `npm test` uses `node test/run-tests.mjs`, which recursively collects every `*.test.mjs`
 under the grouped `test/` tree. Shared helpers such as `test/helpers/fixtures.mjs` are
 imported by suites, not executed as their own entries.

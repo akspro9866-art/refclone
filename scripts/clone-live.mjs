@@ -37,7 +37,7 @@ import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { startMockStallionServer } from '../tests/fixtures/MockStallionServer.ts';
+import { startMockStallionServer } from '../test/fixtures/MockStallionServer.ts';
 import { createStallionClient } from '../src/cavalry/stallion-batch.mjs';
 import { deconstruct, loadAudioPcm } from '../src/decomp/decomp.ts';
 import { runZeroSlopPipeline } from '../src/pipeline/zero-slop-pipeline.mjs';

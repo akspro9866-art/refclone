@@ -18,7 +18,12 @@ that your video is bad. Most reports of "it won't run" are one of the four in th
 
 ## Before you debug the pipeline, debug the checkout
 
+`npm run doctor` runs the checks below in one pass (Node version, `npm ci` state,
+`ffmpeg`/`ffprobe` on `PATH`, the `cavalry-mcp` build artifact, and whether `config.json`
+still holds the shipped `REPLACE_ME` MCP path) and names which one failed.
+
 ```powershell
+npm run doctor
 npm ci
 npm run verify     # syntax-check + config parity + skill parity + privacy scan
 npm test           # 793 tests; exercises FFmpeg, never Cavalry

@@ -4,7 +4,7 @@ name: CI
 # on Windows (the supported, evidence-gated platform), Ubuntu (the headless
 # CI leg) AND macOS. Cavalry 2.8.0 itself never runs in any headless job:
 # every synthetic pipeline test speaks to the MockStallionServer fixture
-# (tests/fixtures/) or the sibling stallion --mock bridge, so 100% of the
+# (test/fixtures/) or the sibling stallion --mock bridge, so 100% of the
 # headless suite runs without skipping on all operating systems. Live-Cavalry
 # evidence remains the separate self-hosted job below.
 #
